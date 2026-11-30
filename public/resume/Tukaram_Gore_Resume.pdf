@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 3504 >>
+stream
+BT
+/F2 16 Tf 1 0 0 1 48 770 Tm (Gore Tukaram Rajaram \(Tukaram Gore\)) Tj
+/F1 10 Tf 1 0 0 1 48 749 Tm (Aspiring Data Engineer | Python | SQL | PySpark | Databricks) Tj
+/F1 9 Tf 1 0 0 1 48 734 Tm (Latur, Maharashtra, India | goretukaram62@gmail.com | github.com/tr285) Tj
+/F1 9 Tf 1 0 0 1 48 720 Tm (LinkedIn: linkedin.com/in/tukaram-gore-99ab61322 | LeetCode: leetcode.com/u/tr285) Tj
+/F2 11 Tf 1 0 0 1 48 695 Tm (CAREER OBJECTIVE) Tj
+/F1 9 Tf 1 0 0 1 48 679 Tm (Build reliable data pipelines, process large datasets, develop scalable data solutions,) Tj
+/F1 9 Tf 1 0 0 1 48 665 Tm (and transform raw data into meaningful insights.) Tj
+/F2 11 Tf 1 0 0 1 48 640 Tm (EDUCATION) Tj
+/F1 9 Tf 1 0 0 1 48 624 Tm (Ajeenkya DY Patil University, Pune ? B.Tech, Computer Science & IT \(2024-2028\)) Tj
+/F1 9 Tf 1 0 0 1 48 610 Tm (Narayana Junior College, Hyderabad ? Class XII \(2024 | CGPA: 8.4\)) Tj
+/F1 9 Tf 1 0 0 1 48 596 Tm (Jagat Jagruti Vidyamandir, Chakur ? Class X \(2022 | 71.2%\)) Tj
+/F2 11 Tf 1 0 0 1 48 571 Tm (INTERNSHIP EXPERIENCE) Tj
+/F2 9 Tf 1 0 0 1 48 555 Tm (Data Mining and Data Analysis ? UpToSkills \(June 2026 - September 2026\)) Tj
+/F1 9 Tf 1 0 0 1 48 541 Tm (  Python, SQL Query Optimization, Pandas. Data mining, dataset exploration & insights.) Tj
+/F2 9 Tf 1 0 0 1 48 527 Tm (Data Science Intern ? ShadowFox \(February 2026 - March 2026\)) Tj
+/F1 9 Tf 1 0 0 1 48 513 Tm (  Python, SQL, Power BI. End-to-end data science workflows from collection to delivery.) Tj
+/F2 9 Tf 1 0 0 1 48 499 Tm (Python Programming Intern ? YBI Foundation \(January 2025 - February 2025\)) Tj
+/F1 9 Tf 1 0 0 1 48 485 Tm (  Python, REST APIs, SQL, GitHub. Automated data workflows & backend processing.) Tj
+/F2 11 Tf 1 0 0 1 48 460 Tm (TECHNICAL SKILLS) Tj
+/F1 9 Tf 1 0 0 1 48 444 Tm (Programming: Python, SQL, Java, C, JavaScript) Tj
+/F1 9 Tf 1 0 0 1 48 430 Tm (Data Engineering & Big Data: ETL, Data Processing, Data Mining, SQL Query Optimization,) Tj
+/F1 9 Tf 1 0 0 1 48 416 Tm (  Apache Spark, PySpark, Databricks, Delta Lake, Apache Kafka) Tj
+/F1 9 Tf 1 0 0 1 48 402 Tm (Databases & Backend: PostgreSQL, MySQL, MongoDB, FastAPI, Flask, REST APIs, Node.js) Tj
+/F1 9 Tf 1 0 0 1 48 388 Tm (Frontend & Tools: React.js, HTML, CSS, Git, GitHub, Docker, Power BI) Tj
+/F2 11 Tf 1 0 0 1 48 363 Tm (FEATURED PROJECTS) Tj
+/F2 9 Tf 1 0 0 1 48 347 Tm (1. E-commerce Data Engineering Platform \(github.com/tr285/ecommerce-data-platform\)) Tj
+/F1 9 Tf 1 0 0 1 48 333 Tm (   Python, PostgreSQL, Kafka, PySpark, Databricks, Delta Lake \(Bronze -> Silver -> Gold\).) Tj
+/F2 9 Tf 1 0 0 1 48 319 Tm (2. TR Bank \(github.com/tr285/airteal_payment_bank_1\)) Tj
+/F1 9 Tf 1 0 0 1 48 305 Tm (   Flask, MySQL, Supabase, JavaScript/React.js ? transfers, QR payments & admin console.) Tj
+/F2 9 Tf 1 0 0 1 48 291 Tm (3. Parkinson's MRI Classification ? TensorFlow, Keras, EfficientNetB0, StratifiedGroupKFold) Tj
+/F2 9 Tf 1 0 0 1 48 277 Tm (4. TRIO Platform ? FastAPI, PostgreSQL, SQLAlchemy, Alembic) Tj
+/F2 11 Tf 1 0 0 1 48 252 Tm (CERTIFICATIONS & ACHIEVEMENT) Tj
+/F1 9 Tf 1 0 0 1 48 236 Tm (- Databricks Get Started Days: Data Engineering & Generative AI \(Databricks Academy, 2026\)) Tj
+/F1 9 Tf 1 0 0 1 48 222 Tm (- AI Upskilling Certificate: Model to App \(Qualcomm Academy & Arduino, July 2026\)) Tj
+/F1 9 Tf 1 0 0 1 48 208 Tm (- AI and Career Empowerment Program \(University of Maryland, Nov-Dec 2025\)) Tj
+/F1 9 Tf 1 0 0 1 48 194 Tm (- Achievement: Organized & coordinated Volleyball Competition at #Tech2025, ADYPU) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003807 00000 n 
+0000003877 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3952
+%%EOF
