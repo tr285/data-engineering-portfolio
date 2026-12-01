@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Mail, Send } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -30,6 +31,7 @@ export function ContactForm() {
       } else {
         setStatus("sent");
         setFeedback(data.message);
+        trackEvent("contact_submit", { source: "contact_form" });
         setName("");
         setEmail("");
         setSubject("");

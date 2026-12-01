@@ -1,15 +1,29 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/primitives";
 import { ArchitectureExplorer } from "@/components/architecture/ArchitectureExplorer";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Architecture Explorer",
-  description: "Interactive React Flow architecture diagrams for Kafka, PySpark, Databricks Medallion, PostgreSQL, and FastAPI.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Data Engineering Architecture Explorer",
+  description:
+    "Interactive React Flow diagrams for E-commerce Data Engineering, Apache Kafka streaming, PySpark processing, Databricks Medallion, PostgreSQL, and FastAPI.",
+  path: "/architecture",
+});
 
 export default function ArchitecturePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Architecture Explorer", path: "/architecture" },
+            ])
+          ),
+        }}
+      />
       <PageHeader
         eyebrow="Architecture Explorer"
         title="Inspect every pipeline component"

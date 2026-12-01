@@ -4,15 +4,29 @@ import { PageHeader } from "@/components/ui/primitives";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { SocialLinks } from "@/components/layout/Footer";
 import { siteConfig } from "@/config/site";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact Tukaram Gore for Data Engineering internships, projects, or collaboration.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Contact Tukaram Gore",
+  description:
+    "Contact Tukaram Gore for Data Engineering internships, Python/SQL development roles, or project collaborations.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Contact", path: "/contact" },
+            ])
+          ),
+        }}
+      />
       <PageHeader
         eyebrow="Contact"
         title="Get in touch"

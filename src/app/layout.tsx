@@ -8,29 +8,32 @@ import { Footer } from "@/components/layout/Footer";
 import { AIChatbot } from "@/components/chat/AIChatbot";
 import { Analytics } from "@/components/layout/Analytics";
 
+const homeTitle = `${siteConfig.name} | Software Developer & Data Engineering Portfolio`;
+const homeDescription =
+  "Explore Tukaram Gore's professional portfolio featuring Python, SQL, Data Engineering, PySpark, Databricks, software development projects, and technical expertise.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Data Engineering Portfolio`,
+    default: homeTitle,
     template: `%s · ${siteConfig.name}`,
   },
-  description: `${siteConfig.headline}. ${siteConfig.objective}`,
+  description: homeDescription,
   keywords: [...siteConfig.keywords],
   authors: [{ name: siteConfig.name, url: siteConfig.social.github }],
   creator: siteConfig.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: siteConfig.url,
     siteName: `${siteConfig.name} — Portfolio`,
-    title: `${siteConfig.name} — Data Engineering Portfolio`,
-    description: siteConfig.objective,
+    title: homeTitle,
+    description: homeDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Data Engineering Portfolio`,
-    description: siteConfig.objective,
+    title: homeTitle,
+    description: homeDescription,
   },
   robots: { index: true, follow: true },
 };
@@ -51,13 +54,33 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: siteConfig.name,
-  jobTitle: siteConfig.shortHeadline,
+  alternateName: siteConfig.resumeName,
+  jobTitle: "Software Developer & Aspiring Data Engineer",
+  description: homeDescription,
   url: siteConfig.url,
   email: `mailto:${siteConfig.contact.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Latur", addressRegion: "Maharashtra", addressCountry: "IN" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Ajeenkya DY Patil University" },
   sameAs: [siteConfig.social.github, siteConfig.social.linkedin, siteConfig.social.leetcode],
-  knowsAbout: ["Data Engineering", "Python", "SQL", "PySpark", "Databricks", "Apache Kafka", "Delta Lake"],
+  knowsAbout: [
+    "Data Engineering",
+    "Software Development",
+    "Python",
+    "SQL",
+    "PySpark",
+    "Databricks",
+    "Apache Kafka",
+    "Delta Lake",
+    "ETL Pipelines",
+  ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: `${siteConfig.name} — Portfolio`,
+  url: siteConfig.url,
+  author: { "@type": "Person", name: siteConfig.name },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -68,6 +91,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body className={`${GeistSans.variable} ${GeistMono.variable} min-h-dvh antialiased`}>

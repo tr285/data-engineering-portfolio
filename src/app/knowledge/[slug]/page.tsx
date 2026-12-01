@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen, Clock } from "lucide-react";
 import { articles, getArticle } from "@/data/knowledge";
 import { getProject } from "@/data/projects";
 import { CodeBlock } from "@/components/ui/CodeBlock";
+import { articleJsonLd, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -18,7 +19,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return { title: "Article not found" };
-  return { title: article.title, description: article.summary };
+  return buildMetadata({
+    title: article.title,
+    description: article.summary,
+    path: `/knowledge/${article.slug}`,
+    keywords: [article.title, article.category, "Data Engineering", "Tukaram Gore"],
+  });
 }
 
 export default async function KnowledgeArticlePage({
@@ -36,6 +42,19 @@ export default async function KnowledgeArticlePage({
 
   return (
     <article className="pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            articleJsonLd(article),
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Knowledge Hub", path: "/knowledge" },
+              { name: article.title, path: `/knowledge/${article.slug}` },
+            ]),
+          ]),
+        }}
+      />
       <section className="relative overflow-hidden border-b border-line">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
         <div className="glow absolute inset-0" />

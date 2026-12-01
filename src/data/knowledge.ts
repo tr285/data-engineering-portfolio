@@ -495,6 +495,210 @@ def validate(df: pd.DataFrame) -> dict:
     practical: ["Blocking a Gold refresh when duplicates appear.", "Reporting a quality score alongside every pipeline run."],
     related: ["ecommerce-data-engineering-platform", "farmhub"],
   },
+  {
+    slug: "my-journey-into-data-engineering",
+    title: "My Journey Into Data Engineering",
+    summary: "How building Python automation scripts, SQL backends, and an e-commerce lakehouse shaped my path into data engineering.",
+    category: "Foundations",
+    readMinutes: 5,
+    intro:
+      "I started with Python scripting and backend APIs before realizing that the hardest — and most rewarding — part of software systems is making sure data arrives clean, structured, and trustworthy.",
+    explanation: [
+      {
+        heading: "From Python scripts to end-to-end pipelines",
+        body: "During my Python Programming internship at YBI Foundation, I focused on automating backend workflows with Python, REST APIs, and SQL. That taught me how fragile manual data handling can be when schemas or inputs change unexpectedly.",
+      },
+      {
+        heading: "Learning analytics and SQL optimization",
+        body: "Working on end-to-end data workflows at ShadowFox (Python, SQL, Power BI) and data mining at UpToSkills (Python, SQL Query Optimization, Pandas) showed me how much query structure and data modeling affect downstream reporting.",
+      },
+      {
+        heading: "Putting it together in a lakehouse",
+        body: "Building the E-commerce Data Engineering Platform brought everything together: PostgreSQL for OLTP storage, Apache Kafka for event ingestion, PySpark for Bronze/Silver/Gold transformations, and Databricks Unity Catalog with Delta Lake.",
+      },
+    ],
+    diagram: { title: "Learning progression", steps: ["Python & REST APIs", "SQL & Pandas", "Kafka Ingestion", "PySpark & Delta Lake", "Analytics APIs"] },
+    code: {
+      language: "python",
+      caption: "From simple script to structured validation",
+      code: `def clean_payment_record(row: dict) -> dict | None:
+    if row.get("payment_id") is None or row.get("payment_amount") is None:
+        return None
+    return {
+        "payment_id": int(row["payment_id"]),
+        "payment_method": str(row.get("payment_method", "")).strip().upper(),
+        "payment_amount": round(float(row["payment_amount"]), 2),
+    }`,
+    },
+    practical: [
+      "Start by mastering Python and SQL before jumping straight to distributed frameworks.",
+      "Document every project's architecture, schema, and data quality checks clearly.",
+    ],
+    related: ["ecommerce-data-engineering-platform", "tr-bank"],
+  },
+  {
+    slug: "building-an-etl-pipeline-using-python-and-sql",
+    title: "Building an ETL Pipeline Using Python and SQL",
+    summary: "A practical walkthrough of extracting transactional data, cleaning it in Python, and loading idempotently into PostgreSQL.",
+    category: "Processing",
+    readMinutes: 6,
+    intro:
+      "Before scaling up to Spark clusters, most real-world data pipelines begin with Python and SQL. Getting extraction, transformation, and idempotent loading right at this level builds habits that transfer directly to distributed engines.",
+    explanation: [
+      {
+        heading: "Extract with incremental watermarks",
+        body: "Instead of re-reading an entire table on every run, store a watermark (such as the latest updated_at timestamp) in a metadata table like pipeline_watermarks and pull only new or changed rows.",
+      },
+      {
+        heading: "Transform with explicit validation",
+        body: "Standardize strings, parse timestamps to UTC, and separate invalid rows into a quarantine log rather than letting bad records silently corrupt downstream aggregates.",
+      },
+      {
+        heading: "Load idempotently into SQL",
+        body: "Use ON CONFLICT (id) DO UPDATE (PostgreSQL upsert) so re-running a failed batch never creates duplicate rows.",
+      },
+    ],
+    diagram: { title: "Python + SQL ETL", steps: ["Read watermark", "Extract delta", "Validate & clean", "Upsert to PostgreSQL", "Update watermark"] },
+    code: {
+      language: "sql",
+      caption: "Idempotent PostgreSQL upsert",
+      code: `INSERT INTO payments (payment_id, order_id, payment_method, payment_status, payment_amount)
+VALUES (1001, 501, 'UPI', 'SUCCESS', 1250.50)
+ON CONFLICT (payment_id) DO UPDATE SET
+  payment_status = EXCLUDED.payment_status,
+  payment_amount = EXCLUDED.payment_amount;`,
+    },
+    practical: [
+      "Syncing order and payment tables into an analytics schema.",
+      "Building reproducible ingestion scripts with Pandas and SQLAlchemy.",
+    ],
+    related: ["ecommerce-data-engineering-platform", "trio-platform"],
+  },
+  {
+    slug: "getting-started-with-databricks",
+    title: "Getting Started With Databricks",
+    summary: "Understanding Databricks workspaces, Unity Catalog, Spark compute, and Delta Lake tables for beginners.",
+    category: "Storage",
+    readMinutes: 5,
+    intro:
+      "Databricks brings together Apache Spark, Delta Lake, SQL analytics, and governance under one roof. Here is how its core building blocks fit together when you build your first lakehouse project.",
+    explanation: [
+      {
+        heading: "Catalog, schema, table",
+        body: "Unity Catalog introduces a clean three-level namespace: catalog.schema.table. Separating bronze, silver, and gold into distinct schemas inside one catalog (for example, dataengineering.gold.gold_payment_analytics) keeps permissions and lineage clear.",
+      },
+      {
+        heading: "Delta Lake under the hood",
+        body: "Tables created with USING DELTA store data as Parquet files alongside a _delta_log transaction log, enabling ACID transactions, schema enforcement, and MERGE upserts.",
+      },
+      {
+        heading: "Notebooks vs. production jobs",
+        body: "Notebooks are great for exploration, while modular Python/PySpark files scheduled as Databricks Workflows make testing and CI/CD much easier.",
+      },
+    ],
+    diagram: { title: "Unity Catalog hierarchy", steps: ["Catalog (dataengineering)", "Schemas (bronze / silver / gold)", "Delta Tables", "Spark & SQL Compute"] },
+    code: {
+      language: "sql",
+      caption: "Defining Medallion schemas & a Gold Delta table",
+      code: `CREATE CATALOG IF NOT EXISTS dataengineering;
+USE CATALOG dataengineering;
+CREATE SCHEMA IF NOT EXISTS gold;
+
+CREATE TABLE IF NOT EXISTS dataengineering.gold.gold_payment_analytics (
+  payment_method STRING,
+  total_payments BIGINT,
+  total_payment_amount DOUBLE
+) USING DELTA;`,
+    },
+    practical: [
+      "Organizing raw, cleaned, and aggregated datasets in a single governed catalog.",
+      "Querying Gold Delta tables from a FastAPI backend or BI dashboard.",
+    ],
+    related: ["ecommerce-data-engineering-platform"],
+  },
+  {
+    slug: "sql-skills-every-data-engineer-should-know",
+    title: "SQL Skills Every Data Engineer Should Know",
+    summary: "CTEs, window functions, indexing, and query plans that separate analytical SQL from basic CRUD queries.",
+    category: "Processing",
+    readMinutes: 6,
+    intro:
+      "SQL remains the universal language of data engineering. Beyond SELECT and JOIN, mastering window functions, CTEs, and query execution plans lets you solve deduplication, ranking, and performance problems cleanly.",
+    explanation: [
+      {
+        heading: "Window functions for deduplication",
+        body: "ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY payment_timestamp DESC) lets you keep only the latest record per primary key without complex self-joins.",
+      },
+      {
+        heading: "Readable pipelines with CTEs",
+        body: "Common Table Expressions (WITH clauses) break multi-step transformations into named, testable stages — raw, cleaned, and aggregated.",
+      },
+      {
+        heading: "Indexing and sargable filters",
+        body: "Always check EXPLAIN ANALYZE on slow queries and avoid wrapping indexed timestamp columns in functions inside WHERE clauses.",
+      },
+    ],
+    diagram: { title: "SQL deduplication pattern", steps: ["Raw rows", "ROW_NUMBER() window", "Filter rn = 1", "Clean output"] },
+    code: {
+      language: "sql",
+      caption: "Deduplicating events with a CTE and window function",
+      code: `WITH ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (
+           PARTITION BY payment_id
+           ORDER BY payment_timestamp DESC
+         ) AS rn
+  FROM bronze_payments
+)
+SELECT payment_id, order_id, payment_method, payment_amount
+FROM ranked
+WHERE rn = 1;`,
+    },
+    practical: [
+      "Deduplicating streaming events in Silver-layer SQL transformations.",
+      "Computing daily running totals and 7-day moving averages.",
+    ],
+    related: ["ecommerce-data-engineering-platform", "trio-platform"],
+  },
+  {
+    slug: "building-data-engineering-projects-for-your-portfolio",
+    title: "Building Data Engineering Projects for Your Portfolio",
+    summary: "How to design, verify, and document data engineering projects so recruiters and engineers can evaluate your work in minutes.",
+    category: "Foundations",
+    readMinutes: 5,
+    intro:
+      "A strong data engineering portfolio shows more than a list of tools — it shows how data moves, how failures are handled, and how quality is verified at every step.",
+    explanation: [
+      {
+        heading: "Cover the full lifecycle",
+        body: "Even with synthetic data, include generation/ingestion, transactional or event storage, transformation layers (Bronze/Silver/Gold), data quality checks, and a serving layer such as FastAPI or SQL.",
+      },
+      {
+        heading: "Make quality measurable",
+        body: "Emit a structured data-quality report (like dq_report.json) checking schema, nulls, duplicate keys, and referential integrity. Never invent performance numbers you haven't measured.",
+      },
+      {
+        heading: "Document architecture clearly",
+        body: "Include an architecture diagram, clear README instructions, and separate what is implemented today from what is planned for the future.",
+      },
+    ],
+    diagram: { title: "Portfolio project checklist", steps: ["Reproducible data", "Ingestion & storage", "Medallion transforms", "DQ checks", "Clear docs"] },
+    code: {
+      language: "python",
+      caption: "Recording verifiable data quality checks",
+      code: `report = {
+    "table": "payments",
+    "null_pks": int(df["payment_id"].isna().sum()),
+    "duplicate_pks": int(df["payment_id"].duplicated().sum()),
+}
+assert report["null_pks"] == 0 and report["duplicate_pks"] == 0`,
+    },
+    practical: [
+      "Structuring GitHub repositories with clear src/, sql/, spark/, and tests/ folders.",
+      "Turning a repository into a technical case study with architecture diagrams.",
+    ],
+    related: ["ecommerce-data-engineering-platform"],
+  },
 ];
 
 export function getArticle(slug: string) {

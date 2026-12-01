@@ -1,15 +1,29 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/primitives";
 import { PipelinePlayground } from "@/components/playground/PipelinePlayground";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Pipeline Playground",
-  description: "Interactive Medallion data pipeline simulation and verified E-commerce Data Engineering implementation.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Interactive Data Pipeline Playground",
+  description:
+    "Simulate a Bronze, Silver, and Gold Medallion ETL pipeline in the browser or inspect Tukaram Gore's verified PySpark e-commerce data platform.",
+  path: "/playground",
+});
 
 export default function PlaygroundPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Pipeline Playground", path: "/playground" },
+            ])
+          ),
+        }}
+      />
       <PageHeader
         eyebrow="Interactive Pipeline Lab"
         title="Bronze → Silver → Gold in action"

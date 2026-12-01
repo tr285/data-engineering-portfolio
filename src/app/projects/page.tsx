@@ -1,15 +1,29 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/primitives";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Data engineering, full-stack, backend, and machine learning case studies by Tukaram Gore.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Data Engineering & Software Projects",
+  description:
+    "Explore Tukaram Gore's Data Engineering, Python, SQL, Databricks, ETL pipeline, FastAPI, and Machine Learning projects with case studies and GitHub code.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Projects", path: "/projects" },
+            ])
+          ),
+        }}
+      />
       <PageHeader
         eyebrow="Projects"
         title="Case studies & implementations"

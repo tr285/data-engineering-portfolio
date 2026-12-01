@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
 import { RecruiterView } from "@/components/recruiter/RecruiterView";
+import { buildMetadata, profilePageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Recruiter View",
-  description: "Concise 30-second one-page summary of Tukaram Gore's data engineering skills, internships, projects, education, and resume.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Recruiter Summary — Tukaram Gore",
+  description:
+    "30-second recruiter overview of Tukaram Gore: Python, SQL, PySpark, Databricks, internships, top 3 projects, certifications, and resume download.",
+  path: "/recruiter",
+});
 
 export default function RecruiterPage() {
-  return <RecruiterView />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd("/recruiter")) }}
+      />
+      <RecruiterView />
+    </>
+  );
 }

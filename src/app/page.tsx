@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BarChart3, BookOpen, Cpu, Play } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
@@ -11,12 +12,21 @@ import { GithubDashboard } from "@/components/github/GithubDashboard";
 import { SectionHeader } from "@/components/ui/primitives";
 import { sortedProjects } from "@/data/projects";
 import { siteConfig } from "@/config/site";
+import { profilePageJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const featured = sortedProjects.filter((p) => p.featured);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd("/")) }}
+      />
       <Hero />
 
       {/* Featured Projects */}

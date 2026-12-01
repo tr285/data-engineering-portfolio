@@ -18,7 +18,7 @@ export const siteConfig = {
     "Build reliable data pipelines, process large datasets, develop scalable data solutions, and transform raw data into meaningful insights.",
 
   /** Public site URL — set NEXT_PUBLIC_SITE_URL in your deployment env. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://tukaram-gore.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://tukaram-gore-portfolio.vercel.app").replace(/\/$/, ""),
 
   contact: {
     email: "goretukaram62@gmail.com",
@@ -48,16 +48,18 @@ export const siteConfig = {
 
   keywords: [
     "Tukaram Gore",
-    "Data Engineer",
-    "Data Engineering Portfolio",
+    "Tukaram Gore Portfolio",
+    "Tukaram Gore Software Developer",
+    "Tukaram Gore Data Engineer",
+    "Python Developer Portfolio",
+    "Data Engineering Projects",
+    "SQL and Python Developer",
+    "Databricks Projects Portfolio",
     "PySpark",
-    "Databricks",
     "Apache Kafka",
     "Delta Lake",
     "Medallion Architecture",
-    "Python",
-    "SQL",
-    "ETL",
+    "ETL Pipelines",
   ],
 } as const;
 

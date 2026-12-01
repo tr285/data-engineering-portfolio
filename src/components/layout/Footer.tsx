@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { Mail, MapPin, FileDown } from "lucide-react";
+import { MapPin, FileDown } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { GithubIcon, LinkedinIcon, LeetcodeIcon } from "@/components/icons/BrandIcons";
+import { SocialLinks } from "@/components/layout/SocialLinks";
+
+export { SocialLinks };
 
 const columns = [
   {
@@ -32,37 +34,6 @@ const columns = [
     ],
   },
 ];
-
-export function SocialLinks({ className = "" }: { className?: string }) {
-  const items = [
-    { href: siteConfig.social.github, label: "GitHub", Icon: GithubIcon },
-    { href: siteConfig.social.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
-    { href: siteConfig.social.leetcode, label: "LeetCode", Icon: LeetcodeIcon },
-  ];
-  return (
-    <div className={`flex items-center gap-2 ${className}`}>
-      {items.map(({ href, label, Icon }) => (
-        <a
-          key={label}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${siteConfig.name} on ${label}`}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition hover:border-accent/50 hover:text-fg"
-        >
-          <Icon size={16} />
-        </a>
-      ))}
-      <a
-        href={`mailto:${siteConfig.contact.email}`}
-        aria-label={`Email ${siteConfig.name}`}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition hover:border-accent/50 hover:text-fg"
-      >
-        <Mail size={16} />
-      </a>
-    </div>
-  );
-}
 
 export function Footer() {
   return (
