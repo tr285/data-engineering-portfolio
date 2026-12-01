@@ -1,18 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Briefcase, Database, FileDown, MapPin, Play, Sparkles } from "lucide-react";
+import { ArrowRight, Briefcase, FileDown, MapPin, Play } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/config/site";
 import { SocialLinks } from "@/components/layout/Footer";
-
-const pipelineNodes = [
-  { label: "Generator", sub: "10k txns", color: "text-accent border-accent/40 bg-accent/10" },
-  { label: "PostgreSQL", sub: "OLTP", color: "text-sky-400 border-sky-400/30 bg-sky-400/10" },
-  { label: "Kafka", sub: "payments", color: "text-violet border-violet/40 bg-violet/10" },
-  { label: "PySpark", sub: "Streaming", color: "text-amber-400 border-amber-400/30 bg-amber-400/10" },
-  { label: "Bronze → Silver → Gold", sub: "Delta Lake", color: "text-success border-success/40 bg-success/10" },
-];
+import { AtomPortraitAnimation } from "@/components/hero/AtomPortraitAnimation";
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -74,55 +67,13 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* Interactive-style Pipeline Card */}
+          {/* 3D Atom-to-Portrait Particle Animation */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="card relative overflow-hidden p-5 sm:p-6"
           >
-            <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
-              <div className="flex items-center gap-2">
-                <Database size={16} className="text-accent" />
-                <span className="font-mono text-xs font-medium text-fg">
-                  medallion_pipeline.py
-                </span>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-2.5 py-0.5 font-mono text-[11px] text-success">
-                35/35 DQ checks
-              </span>
-            </div>
-
-            <div className="space-y-3">
-              {pipelineNodes.map((node, idx) => (
-                <div key={node.label} className="relative">
-                  <div className="flex items-center justify-between rounded-xl border border-line bg-bg-2/80 px-3.5 py-2.5">
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-[11px] text-muted">0{idx + 1}</span>
-                      <span className="text-sm font-medium text-fg">{node.label}</span>
-                    </div>
-                    <span className={`rounded-md border px-2 py-0.5 font-mono text-[11px] ${node.color}`}>
-                      {node.sub}
-                    </span>
-                  </div>
-                  {idx < pipelineNodes.length - 1 && (
-                    <div className="ml-5 h-3 w-px bg-gradient-to-b from-accent/60 to-violet/60" />
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs text-muted">
-              <span className="inline-flex items-center gap-1.5 font-mono">
-                <Sparkles size={13} className="text-violet" /> E-commerce Lakehouse
-              </span>
-              <Link
-                href="/architecture"
-                className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
-              >
-                Inspect architecture <ArrowRight size={13} />
-              </Link>
-            </div>
+            <AtomPortraitAnimation />
           </motion.div>
         </div>
       </div>
